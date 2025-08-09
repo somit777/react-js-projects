@@ -1,0 +1,70 @@
+import React, { useState } from "react";
+
+function App() {
+  const [input, setInput] = useState("");
+
+  
+  const buttons = [
+    "7", "8", "9", "/",
+    "4", "5", "6", "*",
+    "1", "2", "3", "-",
+    "0", ".", "=", "+"
+  ];
+
+  const handleClick = (value) => {
+    if (value === "=") {
+      try {
+        setInput(eval(input).toString()); 
+      } catch {
+        setInput("Error");
+      }
+    } else {
+      setInput(input + value);
+    }
+  };
+
+  const clearInput = () => {
+    setInput("");
+  };
+
+  return (
+    <div style={styles.container}>
+      <div style={styles.display}>{input || "0"}</div>
+      <div style={styles.buttonContainer}>
+        <button style={styles.button} onClick={clearInput}>C</button>
+        {buttons.map((btn, index) => (
+          <button
+            key={index}
+            style={styles.button}
+            onClick={() => handleClick(btn)}
+          >
+            {btn}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+
+const styles = {
+  container: { maxWidth: "200px", margin: "50px auto", textAlign: "center" },
+  display: {
+    background: "#eee",
+    padding: "15px",
+    fontSize: "20px",
+    textAlign: "right",
+    marginBottom: "10px",
+    borderRadius: "5px"
+  },
+  buttonContainer: { display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "5px" },
+  button: {
+    padding: "15px",
+    fontSize: "18px",
+    borderRadius: "5px",
+    border: "1px solid #ccc",
+    cursor: "pointer"
+  }
+};
+
+export default App;
